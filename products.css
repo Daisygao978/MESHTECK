@@ -1,0 +1,470 @@
+/* Product centre layout and galleries. Shared controls and tokens live in style.css. */
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(205px, 240px) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 34px);
+  margin-top: clamp(18px, 3vw, 36px);
+}
+
+.catalogue-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.catalogue-hero .page-hero-copy {
+  position: relative;
+  width: min(100%, 680px);
+  padding-block: clamp(24px, 3.8vw, 48px);
+}
+
+.catalogue-hero-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 63%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+}
+
+.catalogue-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--brand-deep) 36%, rgb(12 32 54 / 93%) 49%, rgb(12 32 54 / 24%) 100%);
+}
+
+/* Navigation and section layout */
+.sidebar {
+  position: sticky;
+  top: 8px;
+  align-self: start;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: clamp(13px, 1.7vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sidebar h2 {
+  margin: 0 0 10px;
+  padding: 2px 6px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.sidebar > ul > li + li {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar li + li { margin-top: 4px; }
+
+.sidebar a {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sidebar a:hover, .sidebar a.active {
+  border-color: var(--border);
+  background: var(--tint);
+  color: var(--brand);
+}
+
+.sidebar a[aria-current] {
+  border-color: transparent;
+  background: var(--brand);
+  color: var(--surface);
+  box-shadow: inset 3px 0 var(--accent-warm);
+}
+
+.sidebar .submenu {
+  margin: 4px 0 10px 11px;
+  padding-left: 9px;
+  border-left: 1px solid var(--border);
+}
+
+.sidebar .submenu a { font-size: .85rem; font-weight: 500; }
+
+.content { min-width: 0; }
+
+.product-section + .product-section {
+  margin-top: var(--section-space);
+  padding-top: clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--border);
+}
+
+.product-section > .section-heading {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: clamp(14px, 1.9vw, 22px);
+}
+
+.residential-block > h3 {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content :where(.product, .residential-block, .residential-custom) h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  letter-spacing: -.015em;
+}
+
+/* Shared cards and image grids */
+.product { padding: var(--card-padding); }
+.product + .product { margin-top: clamp(16px, 2vw, 24px); }
+
+.product > h3 { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+.product.active {
+  border-color: var(--active-border);
+  box-shadow: inset 3px 0 var(--accent-warm), var(--shadow);
+}
+
+.product :where(p, ul) { max-width: 74ch; }
+.product h4 { margin: 17px 0 5px; font-size: .99rem; }
+.product h4 + ul li::marker { color: var(--accent); }
+.product p { margin: 12px 0 0; }
+.product ul { margin: 6px 0 0; padding-left: 1.3em; }
+.product li + li { margin-top: 4px; }
+.product .meta { color: var(--muted); font-size: .875rem; }
+
+.product ul.custom-service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 246px), 1fr));
+  gap: var(--grid-gap);
+  max-width: none;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.custom-service-list li {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--control-radius);
+  background: var(--page);
+}
+
+.product .custom-service-list li + li { margin-top: 0; }
+.custom-service-list strong { display: block; color: var(--brand); }
+
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  max-width: 960px;
+  margin-top: 16px;
+}
+
+[data-image-preview] {
+  display: block;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+.image-link {
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--tint);
+  transition: border-color var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+.image-link:hover, .residential-models li:hover, .residential-projects figure:hover {
+  border-color: var(--active-border);
+  box-shadow: var(--shadow-raised);
+}
+
+.image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.product-gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Image preview */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 56px 16px 16px;
+  border: 0;
+  background: transparent;
+}
+
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgb(9 20 34 / 86%); }
+.products-page:has(.lightbox[open]) { overflow: hidden; }
+
+.lightbox img {
+  display: block;
+  max-width: min(100%, 1400px);
+  max-height: calc(100dvh - 72px);
+  object-fit: contain;
+  border-radius: var(--control-radius);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--active-border);
+  border-radius: var(--control-radius);
+  background: var(--brand);
+  color: var(--surface);
+  font: 1.75rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: var(--accent); }
+.lightbox-close:focus-visible { outline-color: var(--surface); }
+
+@media (max-width: 900px) {
+  .product-layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .sidebar > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+  .sidebar > ul > li + li { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+
+/* Residential aluminium fencing */
+.residential-fencing {
+  display: grid;
+  gap: var(--section-space);
+}
+
+.residential-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border-radius: var(--panel-radius);
+  background: var(--brand-gradient);
+  color: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.residential-summary {
+  align-self: center;
+  padding: clamp(22px, 3.5vw, 44px);
+}
+
+.residential-summary h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(28px, 3.1vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+
+.residential-summary p { margin: 12px 0 0; color: var(--on-brand-muted); }
+.residential-summary .residential-tagline { color: var(--surface); font-weight: 700; }
+.residential-model-link { margin-top: 20px; }
+.residential-installation-link {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  color: var(--on-brand-muted);
+  font-size: .875rem;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.residential-summary :focus-visible { outline-color: var(--surface); }
+
+.residential-hero-photo {
+  position: relative;
+  min-height: 280px;
+  margin: 0;
+}
+
+.residential-hero-photo a { display: block; position: absolute; inset: 0; }
+.residential-hero-photo a:focus-visible { outline-offset: -4px; }
+.residential-hero-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 62%; }
+.residential-hero-photo figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  width: fit-content;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--control-radius);
+  background: var(--brand);
+  color: var(--surface);
+  font-size: .82rem;
+  pointer-events: none;
+}
+
+.residential-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--border);
+}
+
+.residential-benefits > div { padding: 16px; background: var(--surface); }
+.residential-benefits dt { color: var(--brand); font-weight: 700; line-height: 1.35; }
+.residential-benefits dd { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+
+.residential-block > p { margin: 8px 0 0; }
+.residential-models, .residential-projects {
+  display: grid;
+  gap: var(--grid-gap);
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.residential-models { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.residential-projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.residential-models li, .residential-projects figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.residential-models a, .residential-projects a { border-radius: inherit; }
+.residential-models img, .residential-projects img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0;
+}
+
+.residential-models img {
+  aspect-ratio: 1.49;
+  padding: 8%;
+  object-fit: contain;
+  background: linear-gradient(var(--surface) 72%, var(--page));
+}
+
+.residential-models a:hover strong, .residential-models a:focus-visible strong {
+  background: var(--brand);
+  color: var(--surface);
+}
+.residential-models strong, .residential-projects figcaption { display: block; padding: 8px 12px; }
+.residential-models strong {
+  border-top: 1px solid var(--border);
+  background: var(--tint);
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  color: var(--brand);
+  text-align: center;
+  letter-spacing: .04em;
+}
+.residential-projects img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 59%; }
+.residential-projects figcaption { color: var(--brand); font-weight: 700; }
+
+.residential-installation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 28px);
+  margin-top: 16px;
+  padding: clamp(12px, 2vw, 22px);
+}
+
+.residential-installation > .image-link {
+  width: min(100%, 520px);
+  justify-self: center;
+}
+
+.installation-options {
+  display: grid;
+  gap: var(--grid-gap);
+  margin: 0;
+}
+
+.installation-options > div {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent-warm);
+  border-radius: var(--control-radius);
+  background: var(--page);
+}
+
+.installation-options dt { color: var(--brand); font-weight: 700; }
+.installation-options dd { margin: 4px 0 0; color: var(--muted); }
+
+.residential-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: var(--card-padding);
+  background: var(--tint);
+}
+
+.residential-custom p { max-width: 66ch; margin: 10px 0 12px; }
+.residential-colours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.residential-colours li { display: flex; align-items: center; gap: 7px; color: var(--brand); }
+.residential-colours span { width: 19px; height: 19px; border: 1px solid #8794a2; border-radius: 4px; }
+.colour-grey { background: #777f83; }
+.colour-coffee { background: #514035; }
+.colour-black { background: #242629; }
+.colour-white { background: var(--surface); }
+
+@media (max-width: 760px) {
+  .residential-projects, .product-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalogue-hero-photo { width: 78%; }
+  .catalogue-hero::before {
+    background: linear-gradient(90deg, var(--brand-deep), rgb(12 32 54 / 94%) 56%, rgb(12 32 54 / 62%) 100%);
+  }
+  .residential-intro, .residential-custom, .residential-installation { grid-template-columns: minmax(0, 1fr); }
+  .residential-hero-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .residential-benefits, .residential-models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .residential-colours { width: fit-content; }
+}
+
+@media (max-width: 470px) {
+  .residential-projects figcaption { padding: 8px; font-size: .85rem; }
+  .residential-benefits > div { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-link { transition: none; }
+}
